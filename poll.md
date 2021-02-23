@@ -1,8 +1,8 @@
 ## What is the role of the datamodels in the VO?
 
-## Do we need to map data on a given datamodel?
+## Do we need another way to map data on datamodels?
 
-## Are data annotations considered as part of the datamodel specification or should the annotations be datamodel-agnostic?
+## Should data annotations be considered part of the data model specification or should them be model-agnostic?
 
 ## Does the VO need one common annotation syntax?
 
@@ -10,4 +10,4 @@
 
 ## How to make the data annotation process affordable for data providers? 
 
-## Do we expect TAP server to be able to generate annotation in the future? 
+## Do we expect TAP servers to be able to generate annotations in the future? 

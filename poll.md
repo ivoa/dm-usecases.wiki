@@ -2,7 +2,7 @@
 
 ## Do we need another way to map data on datamodels?
 
-## Should data annotations be considered part of the data model specification or should them be model-agnostic?
+## Should data annotations be considered part of the data model specification or should they be model-agnostic?
 
 ## Does the VO need one common annotation syntax?
 

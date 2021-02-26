@@ -1,7 +1,26 @@
 # Contributor Guide
 
+## General rules 
+* Be as concise as possible
+* Sign yout Wiki contributions
+* Document your contributions in the `code` repository with `README` files
+* `README` must be written in light markup language (RST, MD or txt)
+
+## Contribution
+### Adding a new use case
+* A new-sub directory must be created in `usecases`.
+* The sub-directory name must denote the purpose of the use-case.
+* A `README` file describing the usecase must be set at the usecase root.
+* A `raw_data` subdirectory must be ceated at the usecase root.
+* `raw_data` contains one or more datasets which content matches the usecase.
+* A `README` can be added in `raw_data` to tell more about the raw datasets.
+
+### Publishing contribution
+* Contributions must be published by using Pull Requests (PR)
+* We people can work on either their clone on their onw branch. In the latest case, the branch must be named in the way that the author can be easily indefified
+  
 ### Notification
-* People can be notified on the changes on the repository by joining the contributor team.
+* People can be notified on the changes on the repository by activateing the notification (watch popup on the top right).
 
 ### Wiki contributions
 * Wiki contributions must reasonably short

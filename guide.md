@@ -1,5 +1,8 @@
 # Contributor Guide
 
+### Notification
+* People can be notified on the changes on the repository by joining the contributor team.
+
 ### Wiki contributions
 * Wiki contributions must reasonably short
 * Each contribution must be signed

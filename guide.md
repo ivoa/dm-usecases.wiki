@@ -6,6 +6,8 @@
 * Document your contributions in the `code` repository with `README` files
 * `README` must be written in light markup language (RST, MD or txt)
 * Avoid storing code in this repository, put links and `how to` tips in the `README` instead. 
+* Contributions must be published by using Pull Requests (PR)
+* We people can work on either their clone or their own branch. In the latest case, the branch must be named in the way that the author can be easily identified.
 
 ## Contributions
 ### Adding a new use case
@@ -22,9 +24,7 @@
 * Put a `README` there
 * Repeat this operation for all usecases processed by your proposals
 
-### Publishing contribution
-* Contributions must be published by using Pull Requests (PR)
-* We people can work on either their clone or their own branch. In the latest case, the branch must be named in the way that the author can be easily identified
+
   
 ### Notification
 * People can be notified on the changes on the repository by activating the notification (`watch` popup on the top right).

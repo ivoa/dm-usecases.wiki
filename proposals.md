@@ -1,2 +1,2 @@
-Mango [proposal](mango)
-Markus's [proposal](md)
+* Mango [proposal](mango)
+* Markus's [proposal](md)

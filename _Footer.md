@@ -1,1 +1,1 @@
-Please put your name or initials in the front of your constributions
+Please put your name or initials in the front of your constributions (see the [guide](https://github.com/ivoa/dm-usecases/wiki/guide))

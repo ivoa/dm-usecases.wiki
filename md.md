@@ -6,7 +6,7 @@
   This makes it difficult to compare annotations since the basis is not the same.
 
 ### Annotation
-- Annotation syntax allows for duplicating content, or referencing PARAM|FIELD if ID is available
+- Annotation syntax allows for duplicating content, or referencing PARAM|FIELD if ID is available, ie: LITERAL, CONSTANT.
     - so, I think this syntax has minimal impact on the native content.
     - FIELDs, I suppose, MUST have an ID.  This is true with all of the annotation schemes?
 - Relies on clients to use VOTable content to fully resolve model elements.
@@ -17,6 +17,12 @@
         - VODML modeling requires Model A imports a specific version of Model B.  So a ds:Target.position expects a specific version of meas:Position.
         - this does not necessarily mean that the annotation must be so directly connected.  In the other extreme, COOSYS and TIMESYS can be considered annotations of many versions of coords:SpaceSys and coords:TimeSys, but the mapping is less clear.
         - I don't have a suggested solution here, but I don't think the answer is to disassociate the models, so that it is not possible to specify that ds:Target.position MUST be a meas:Position instance rather than photDM:PhotCal or duplicating meas:Position within Dataset.
+- Time series case, amended, has multiple representations of 'position' content within the same position ATTRIBUTE
+    - as "ra", "dec"; and as a Dali "point"; the client can choose which they understand/prefer.
+- I'm still struggling to understand the relation between this annotation and the underlying models.
+    - Markus mentioned python dynamic typing as a corollary, but it seems only partially considered.  
+If I write a method which accepts a Position type argument; it is true that one can input ANY class type to the method, but you should expect the method to throw an Exception if the class does not behave as a Position.. have the right attributes and methods.  If the code is written to expect version 1 meas:Position type specs, it will not automatically work on a Position type coded to meas:Position version 2 specs, or a Dali:Point" of any version.
+    - In both code and models, there must be a migration when versions change.
 
 
 ***

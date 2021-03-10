@@ -6,8 +6,9 @@
     - Regretting the "Party|Role" levels in this model, would advocate reverting these to simple strings when we get back to working this model
 - Meas:  
     - Limitations for 'unmodeled' types
-         - TimeSeries case - Magnitude and Flux, need references to photDM:PhotCal instances, but Meas:GenericMeasure does not allow for this association.  In theory, these types are defined in the Spectral model, with PhotCal added to a FluxFrame.  But for the purposes of this exercise, they are unmodeled since they are not defined in Measurements or Mango.  
-      How often would this come up?  (That a client/data provider, wants to annotate Measure types which are not yet formally modeled)  
+         - Whose has responsibility for declaring the specific type a GenericMeasure contains?  The meas:GenericMeasure does not currently have any elements to identify the flavor (eg: "magnitude", "luminosity", "temperature", etc. ).  Mango has added a 'ucd' element to Property which identifies the flavor of the contained Measure.  It would seem more appropriate for that to be in the Measure itself, so that clients can always expect to determine the Measure flavor from the Measure itself.
+         - Photometry data (Magnitude and Flux), need references to photDM:PhotCal instances. If there is no modeled Photometry Measure type, it would be covered by meas:GenericMeasure.  However, there is no means to ADD the PhotCal association using GenericMeasure.  My feeling is that ADDing associations is outside the scope of the Measure model.  
+      How often would this come up?  (That a client/data provider, wants to annotate Measure types with dependencies, which are not yet formally modeled).  For this particular case, Mango has stubbed Photometry extensions to Meas/Coords to cover the case, but if there are many such cases, this would be a serious problem and annoyance to providers.
       What do we expect them to do instead?  
     - Proper Motion: different representations in use cases, this model only supports one.
         - ProperMotion( pm_ra, pm_dec )

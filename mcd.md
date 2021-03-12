@@ -13,6 +13,9 @@
     - Proper Motion: different representations in use cases, this model only supports one.
         - ProperMotion( pm_ra, pm_dec )
         - ProperMotion( pm_magnitude, position_angle )
+- Coords:
+    - concept of 'epoch' vs 'equinox' was dropped at some point
+        - some examples (Standard Properties; GAIA data) have ICRS frame (no equinox) at epoch="2015.5".
 ### Annotations
 - Impact on native files:
     - HAD to add ID to VOTable TABLE node for the TEMPLATES annotation.

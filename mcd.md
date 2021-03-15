@@ -46,4 +46,4 @@
 - Table iteration
   - In the [identity](https://github.com/ivoa/dm-usecases/blob/main/usecases/identity/mcd-implementation/) case, the annotation implicitely says that one `mango:Source` instance has to be set per table row. 
   - In the [time series](https://github.com/ivoa/dm-usecases/blob/main/usecases/time-series/mcd-implementation/) case, only one TS instance has to be set for the whole table and this instance contains an array of points (one per table row).
-  - To get this distinction I had to infer on the nature of the models (or I miss something). The problem is that the annotation syntax does not tell the parser when it has to iterate on the table. This the major difference with my syntax proposal (`TABLE_ROW_TAMPLATE` element).
+  - To get this distinction I had to infer on the nature of the models (or I miss something). The problem is that the annotation syntax does not tell the parser when it has to iterate on the table. This the major difference with my syntax proposal (`TABLE_ROW_TEMPLATE` element).

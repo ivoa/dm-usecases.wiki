@@ -1,17 +1,17 @@
 
 ## What is the role of the datamodels in the VO?
 
-* [LM] The model is a piece of structured documentation that allows people to understand each to other when they talk about data content. VO models can be used to design protocol responses in the case of simple protocols. They can be used to provide an interoperable interface to archival data through a serialization mechanism.
+* [LM] The model is a piece of structured documentation that allows people to understand each to other when they talk about data content. VO models can be used to design protocol responses in the case of simple protocols. They can be used to provide data with an interoperable interface through a serialization mechanism.
 
 ## Do we need another way to map data on datamodels?
 
-* [LM] For now data are mapped on models (in VOTable) by using GROUPS and UTypes. This scheme, very useful in many cases, cannot map complex data structures this is why we need another way to do it.
+* [LM] For now data are mapped on models (in VOTable) by using GROUPS and UTypes. This scheme, very useful in many cases, is not able to map complex data structures this is why we need another way to do it.
 
-## Should data annotations be considered part of the data model specification or should they be model-agnostic?
+## Should data annotations be considered as part of the data model specification or should they be model-agnostic?
 
-* [LM] A data annotation scheme must allow clients to get model-compliant data representations. Having a model-agnostic annotatation mechanism allows the same code to build instances of different models. This is strong argument to separate the modeling effort from annotation syntax specification.
+* [LM] A data annotation scheme must allow clients to get model-compliant data representations. Having a model-agnostic annotation mechanism allows the same code to build instances of different models. This is strong argument to separate the modeling effort from annotation syntax specification.
 
-* [LM] All models are based on a few number of patterns (class, attribute, associations...); the annotation syntax must be able to render model instance just by using these patterns.
+* [LM] All models are based on a few number of patterns (class, attribute, associations...); the annotation syntax must be able to render model instances just by using these patterns.
 
 ## Does the VO need one common annotation syntax?
 

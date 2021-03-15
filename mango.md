@@ -20,4 +20,12 @@ This came up in the context of mango:Param.description where, if this is a model
             - Question: is there no way to assign a Quantity.unit from the 'unit' arg of PARAM|FIELD?
         - given the description in Section 3.12, I do not see how it satisfies this case of annotating content within a VOTable element atom.
 
+## LM answers
 
+### MANGO
+
+- Although all use-cases are supported by Mango, some weakness have been pointed out. They have been issued on the MANGO pages and will be subject to a major PR after the workshop. 
+
+### Annotations
+
+- `unit` element shouldn't be mandatory in SC*QUANTITY. This part of the spec must be enhanced.

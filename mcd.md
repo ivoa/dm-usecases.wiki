@@ -33,3 +33,17 @@
 
 
 ***
+
+## LM comments
+
+### Annotations
+
+- We had a lot of discussions about possible syntax simplifications, a though job anyway. I've a couple of questions:
+   - Why using  a `COMPOSITION` each time an `INSTANCE` is nested in another. The spec says p 50 the `For multiplicity greater  than  1 the  attribute must be interpreted as an array of fixed size.`. My interpretation is that for multiplicity `= 1` The attribute is not interpreted as an array. I guess that `INSTANCE` element could be nested.
+  - Why using 2 nested element to refer to another instance where one `INSTANCE` with a `dmref` coud do the job.
+  - The `ATTRIBUTE` element is different on whether it is populated with a `LITERAL` or with a `COLUMN`. It is consistant but my trouble that, in this case, the hierarchy of the XML elements depends on the data structure which is not desirable. If a quantity required by the model is not present in the columns, we have ot use `LITERAL` or `COLUMN` otherwise.
+
+- Table iteration
+  - In the [identity](https://github.com/ivoa/dm-usecases/blob/main/usecases/identity/mcd-implementation/) case, the annotation implicitely says that one `mango:Source` instance has to be set per table row. 
+  - In the [time series](https://github.com/ivoa/dm-usecases/blob/main/usecases/time-series/mcd-implementation/) case, only one TS instance has to be set for the whole table and this instance contains an array of points (one per table row).
+  - To get this distinction I had to infer on the nature of the models (or I miss something). The problem is that the annotation syntax does not tell the parser when it has to iterate on the table. This the major difference with my syntax proposal (`TABLE_ROW_TAMPLATE` element).

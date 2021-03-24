@@ -19,11 +19,18 @@
         - I don't have a suggested solution here, but I don't think the answer is to disassociate the models, so that it is not possible to specify that ds:Target.position MUST be a meas:Position instance rather than photDM:PhotCal or duplicating meas:Position within Dataset.
 - Time series case, amended, has multiple representations of 'position' content within the same position ATTRIBUTE
     - as "ra", "dec"; and as a Dali "point"; the client can choose which they understand/prefer.
+    - since the annotation reflects the model structure. Using the 2 annotations of "stc2:SphericalCoordinate", the underlying model would be:
+        - SphericalCoordinate
+            - frame
+            - longitude
+            - latitude
+            - value: ssa_location (which includes longitude, latitude and some frame info) is assigned to this attribute which really should not be an attribute of SphericalCoordinate.)
+    - I'm concerned that the approach is throwing in adhoc solutions (adding a 'value' attribute), when it hits a snag (Dali "point" cannot be directly annotated as a SphericalCoordinate).
 - I'm still struggling to understand the relation between this annotation and the underlying models.
     - Markus mentioned python dynamic typing as a corollary, but it seems only partially considered.  
 If I write a method which accepts a Position type argument; it is true that one can input ANY class type to the method, but you should expect the method to throw an Exception if the class does not behave as a Position.. have the right attributes and methods.  If the code is written to expect version 1 meas:Position type specs, it will not automatically work on a Position type coded to meas:Position version 2 specs, or a Dali:Point" of any version.
     - If the model cannot specify that ds:AstroTarget.position is a meas:Position type (ie: latest minor version of the model owning the namespace "meas"). Then clients have no way to know what to expect at that attribute.  I don't see how that facilitates interoperability.
     - In both code and models, there must be a migration when versions change.
-
+- Q: how does this play out if an object "stc2:Coords" is made entirely of LITERALs? There will be no 'ref' content to match.
 
 ***

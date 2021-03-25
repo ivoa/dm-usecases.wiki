@@ -16,6 +16,31 @@
 - Coords:
     - concept of 'epoch' vs 'equinox' was dropped at some point
         - some examples (Standard Properties; GAIA data) have ICRS frame (no equinox) at epoch="2015.5".
+- Dependencies:
+    - There is concern about the 'building block' nature of these models and the ramifications this has on version updates.
+        - if Coords has a major version update, what is the effect on the hierarchy of models which use it?
+    - Effect
+        - if the dependency endpoints are unchanged in the Using model, it would require a minor-version update to change the version of the imported Coords model.
+        - if accommodating the dependent model updates is done in a backward compatible manor, this is a minor-version update to the Using model.
+        - otherwise, a major-version update to the Using model would be required.
+        - To fully integrate the dependent model update, new versions of the Using model hierarchy would need to be generated.
+            - This could be handled by making the Annotation less dependent on model version: **Is this an option?** 
+            - This is true for any Standard.  When a new version comes out, users must migrate. **But is this chain too long?**
+    - Cost
+        - decoupling the models
+            - makes it impossible to validate a serialization since the Type at the dependency points is undefined
+              - well, you could validate that each piece is valid per their model, but not that you have a valid 'ensemble' (TimeSeries).
+            - it relies on providers to put reasonable content at each of these occurrences.
+            - clients must search for instances which can be used at each of these occurrences... may or may not find something they understand.
+                - **Could this tag be something other than a PARAM|FIELD reference?** maybe use the \<COLLECTION> type annotation to provide the \<INSTANCE> ids which satisfy this role.
+                    - note: this could be useful even within the current scheme, to provide the same information at different depths.  we haven't covered regions (so out of scope?), but this overlaps with Markus' case.. describe the footprint as reg:Circle AND reg:Moc.  In this case, they are different representations of the same attribute/type (Blah.footprint::Region[1]).
+    - Scope
+        - this discussion has centered on the model-dependency points (ds:Target.position -> meas:Position),(meas:Position.coord -> coords:Point)
+            - these locations have the largest effect on implementations due to the strict model version dependency
+            - however, the model boundaries are fairly arbitrary
+                - we could reduce some of the issue by re-merging Meas and Coords models.
+            - and the concept applies to elements within a model as well.
+                - Radio has different definition of PhotometryFilter, do we make a major version update to PhotDM? or facilitate an override so that xyz:RadioPhotometryFilter can be used in place of phot:PhotometryFilter in a phot:PhotometrySystem or be referenced by phot:PhotCal.
 ### Annotations
 - Impact on native files:
     - HAD to add ID to VOTable TABLE node for the TEMPLATES annotation.

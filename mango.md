@@ -29,3 +29,66 @@ This came up in the context of mango:Param.description where, if this is a model
 ### Annotations
 
 - `unit` element shouldn't be mandatory in SC*QUANTITY. This part of the spec must be enhanced.
+
+## GL - VizieR mango experiments (and proposal)
+
+a beta-prototype has been implemented to provide rich VOTable using Mango:
+
+http://viz-beta.u-strasbg.fr/viz-bin/Mango? [vizier-asu-parameters]
+
+e.g.: 
+- http://viz-beta.u-strasbg.fr/viz-bin/Mango?-out.max=10&source=II/305/archive
+- http://viz-beta.u-strasbg.fr/viz-bin/Mango?-source=I/259/tyc2&-out.all=1&-out.max=10
+
+The beta-prototype is available for vizier queries having a unique table in output. 
+
+The capabilities implemented are:
+- measure annotation available (currently) for positions, photometry, parallax 
+- associated data is used to link the VizieR catalogue Provenance 
+- grouping column mechanism to gather columns related to a same measure
+
+The beta version is a piped process which takes a VizieR VOTable in input, extracts metadata from the VOTable (COOSYS and FIELDS definition) and returns in output a VOTable enriched with a VODML(lite) section header. The process is completed with a VizieR database connection to extract some metadata not available in the VOTable (v1.4) like the photometry systems.
+
+### Measure annotation
+
+- **Coordinate system** are available in the GLOBAL header of the Mango section (e.g.: http://viz-beta.u-strasbg.fr/viz-bin/Mango?-out.max=10&-source=II/305/archive)
+
+- **Photometry** : filters configuration is used in VizieR to make the conversion into an "homogeneous" unit (jsky) (used today for SED viewer only). 
+
+**Important:** filters are not (always) in the original article but assigned by CDS.
+
+### Provenance
+
+Provenance is important for end-users to be aware of the data origin. There are indeed no standard way today to annotate authors, articles, year of publications in a VOTable. 
+Furthermore, the VizieR process can assign metadata (like photometry) which is not part of original data. This information is described in a beta implementation of ProvDM. 
+
+In the VizieR Mango prototype, the provenance is added as an associated data with URLs (e.g.: http://viz-beta.u-strasbg.fr/viz-bin/Mango?-out.max=10&-source=J/ApJ/789/115 - see collection with dmrole="mango:Source.associatedDataDock")
+
+### Grouping columns
+
+Mango enables to gather measures with errors. But the "associatedParameters" anables also to group columns related to a same measure. For instance a quality flag which qualifies the measure given in an other column. 
+
+e.g.: catalogue J/A+A/584/A5 (Evans, 2015)
+
+The table “table2” contains 2 radial velocity columns: RV1 (primary velocity) and RV2 (secondary velocity). Each of theses columns are qualified with an error and a number of observation used to compute the radial velocity measure.
+So we can gather columns: (RV1, e_RV1, o_RV1) and (RV2, e_RV2, o_RV2)
+
+*Examples*:
+
+- quality flag on SAGE applied on magnitudes
+http://viz-beta.u-strasbg.fr/viz-bin/Mango?-out.max=10&-source=II/305/archive
+
+- number of observation to measure radial velocity in  J/A+A/584/A5
+http://viz-beta.u-strasbg.fr/viz-bin/Mango?-out.max=10&-source=J/A+A/584/A5/table2
+
+- dispersion parameter on RAVE applied on different measures
+http://viz-beta.u-strasbg.fr/viz-bin/Mango?-out.max=10&-source=III/279/rave_dr5&-out.all=1
+
+- quality value on proper motion of the table tyc2tdsc (Gaia edr3) 
+http://viz-beta.u-strasbg.fr/viz-bin/Mango?-out.max=10&-source=I/350/tyc2tdsc&-out.all=1
+
+-  limit flags or notes in VII/258/vv10
+http://viz-beta.u-strasbg.fr/viz-bin/Mango?-out.max=10&-source=VII/258/vv10&-out.all=1
+
+- flags on magnitudes in UCAC4:
+http://viz-beta.u-strasbg.fr/viz-bin/Mango?-out.max=10&-source=I/322A/out&-out.all=1

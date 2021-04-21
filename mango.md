@@ -346,3 +346,103 @@ DictUtils.print_pretty_json(associated_data)
     "semantic": "computed"
   }
 ```
+
+### Reading Associated Parameter
+
+Mango allows to put together parameter that are related each to others:
+
+#### Python
+
+In this [example](http://viz-beta.u-strasbg.fr/viz-bin/Mango?-source=IX/45/csc11&-out.max=10), Mango objects (table rows) are associated with the Provenance of the catalog they belong to. 
+
+In the case below, X-ray flux is associated with 2 bounds.
+
+```python
+mango_parameters = mango_browser.get_parameters()
+DictUtils.print_pretty_json(mango_parameters)
+
+mango_data = mango_browser.get_data()
+DictUtils.print_pretty_json(mango_data)
+```
+
+#### Output
+```json
+ ...
+ "#2 phot.flux;em.X-ray": {
+    "associatedParameters": {
+      "#1 stat.fit.param": {
+        "coord_type": "meas:GenericMeasure.coord",
+        "description": "lower bound (minimal value)",
+        "meas:GenericMeasure": {
+          "field:value": {
+            "id": "b_Fb",
+            "index": 2
+          }
+        },
+        "measure_type": "meas:GenericMeasure",
+        "semantic": "native",
+        "ucd": "stat.fit.param"
+      },
+      "#2 stat.fit.param": {
+        "coord_type": "meas:GenericMeasure.coord",
+        "description": "upper bound (maximal value)",
+        "meas:GenericMeasure": {
+          "field:value": {
+            "id": "B_Fb",
+            "index": 3
+          }
+        },
+        "measure_type": "meas:GenericMeasure",
+        "semantic": "native",
+        "ucd": "stat.fit.param"
+      }
+    },
+    "coord_type": "meas:GenericMeasure.coord",
+    "description": "main column",
+    "meas:GenericMeasure": {
+      "field:value": {
+        "id": "Fb",
+        "index": 4
+      }
+    },
+    "measure_type": "meas:GenericMeasure",
+    "semantic": "native",
+    "ucd": "phot.flux;em.X-ray"
+  }
+...
+```
+
+Associated data are tagged as relating the main parameter (e.g. (phot.flux;em.X-ray native main column)->field:value [#2 phot.flux;em.X-ray])
+
+```json
+ ...
+{
+  "data": [
+    [
+      "J000000.0-093415",
+      0.0,
+      -9.57106,
+      3.1499999955447375e-14,
+      2.1800000566123308e-14,
+      4.2899999552108506e-14
+    ]
+  ],
+  "head": [
+    "mango:MangoObject.identifier",
+    "field:longitude [#1 pos]",
+    "field:latitude [#1 pos]",
+    "field:value [#2 phot.flux;em.X-ray]",
+    "(phot.flux;em.X-ray native main column)->field:value [#2 phot.flux;em.X-ray]",
+    "(phot.flux;em.X-ray native main column)->field:value [#2 phot.flux;em.X-ray]"
+  ],
+  "selected_index": [
+    5,
+    0,
+    1,
+    4,
+    2,
+    3
+  ]
+}
+```
+

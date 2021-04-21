@@ -281,9 +281,12 @@ DictUtils.print_pretty_json(mango_data)
 
 #### Output
 
+Returns an object containing all requested data with their model references.
+This method can be used to read all data in once or to store in a easy way the column-to-model binding for further uses (e.g. streaming readout)
 Only the first row is read in order limit the output size.
 - _data_: one array per row. The value order matches the model mapping not the column number
 - _head_: Reference to the model element matching the corresponding columns. This field contains the parameter key in [] in order to easily retrieve the complete description
+- _selected_index_: Gives the actual column number of each listed quantity. 
 ```json
 {
   "data": [

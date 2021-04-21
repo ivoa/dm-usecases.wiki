@@ -103,8 +103,12 @@ Annotated data sample can be found in `dm-usecases/*/mango_based_proposal`
   - VOTable are annotated with [MANGO](https://github.com/ivoa-std/MAGO) using the[ModelInstanceInVot](https://github.com/ivoa-std/ModelInstanceInVot)
   - These 2 standards are applied as they was at workshop time. Requested enhancements are not taken into account 
   - The code presented here is a work in progress. It could be made more robust once all components will be more stable (syntax, models)
+  - `semantic` fields are not properly set so far.
 
 ### Python API.
+
+Parsing output is always returned as Python dictionaries where model objects are referenced by their roles (key=role, value = object)
+In some case, human readable keys are generated either to improve the readability or to avoid key duplication.
 
 #### Reading the MANGO annotation block
 ```python
@@ -114,3 +118,151 @@ mango_browser = MangoBrowser(votable_path)
 - This action has no output. 
 - It builds an internal representation of the bridge bind the model with the data.
 
+### Getting the list of the mapped parameters
+
+#### Python
+```python
+from utils.dict_utils import DictUtils
+
+mango_parameters = mango_browser.get_parameters()
+DictUtils.print_pretty_json(mango_parameters)
+```
+
+Return a dictionary of all parameters identified  with a key made of the parameter rank + the parameter UCD
+
+#### Output
+```json
+{
+  "#0 meta.id;meta.main": {
+    "mango:MangoObject.identifier": {
+      "id": "namesaada",
+      "index": 24
+    },
+    "measure_type": "mango:MangoObject.identifier"
+  },
+  "#1 pos": {
+    "coord_type": "mango:stcextend.LonLatPoint",
+    "coords:SpaceFrame": {
+      "@ID": "SpaceFrame_ICRS",
+      "@dmtype": "coords:SpaceFrame",
+      "coords:SpaceFrame.equinox": {
+        "@dmtype": "coords:Epoch",
+        "@value": "NoSet"
+      },
+      "coords:SpaceFrame.refPosition": {
+        "@dmtype": "coords:StdRefLocation",
+        "coords:StdRefLocation.position": {
+          "@dmtype": "ivoa:string",
+          "@value": "NoSet"
+        }
+      },
+      "coords:SpaceFrame.spaceRefFrame": {
+        "@dmtype": "ivoa:string",
+        "@value": "ICRS"
+      }
+    },
+    "coosys_type": "coords:SpaceFrame",
+    "description": "Corrected position",
+    "error_type": "meas:Error",
+    "mango:stcextend.LonLatSkyPosition": {
+      "field:latitude": {
+        "id": "_dec_147",
+        "index": 1
+      },
+      "field:longitude": {
+        "id": "_ra_146",
+        "index": 0
+      }
+    },
+    "meas:Error": {
+      "field:meas:Symmetrical.radius": {
+        "id": "_poserr_148",
+        "index": 2
+      },
+      "unit": "NotSet"
+    },
+    "measure_type": "mango:stcextend.LonLatSkyPosition",
+    "semantic": "#position.corrected",
+    "ucd": "pos"
+  },
+...
+}
+```
+(truncated output)
+
+### Getting the space coordinate system of a specific mapped parameters
+
+The searched parameter is identified by its parameter list key. This identifier can be used for different purpose
+- retrieving the complete description of the parameter
+- retrieving the parameter associated with a particular data cell
+
+#### Python
+```python
+space_coosys = mango_browser.get_param_coordsys("#1 pos")
+DictUtils.print_pretty_json(space_coosys)
+```
+
+#### Output
+```json
+{
+  "@ID": "SpaceFrame_ICRS",
+  "@dmtype": "coords:SpaceFrame",
+  "coords:SpaceFrame.equinox": {
+    "@dmtype": "coords:Epoch",
+    "@value": "NoSet"
+  },
+  "coords:SpaceFrame.refPosition": {
+    "@dmtype": "coords:StdRefLocation",
+    "coords:StdRefLocation.position": {
+      "@dmtype": "ivoa:string",
+      "@value": "NoSet"
+    }
+  },
+  "coords:SpaceFrame.spaceRefFrame": {
+    "@dmtype": "ivoa:string",
+    "@value": "ICRS"
+  }
+}
+```
+
+Getting the Astropy counterpart of that coordinate system
+```python
+print(mango_browser.get_astropy_space_frame("#1 pos"))
+<ICRS Frame>
+```
+
+### Getting the taime coordinate system of a specific mapped parameters
+
+#### Python 
+```python
+time_coosys = mango_browser.get_param_coordsys("#12 time;obs.start")
+DictUtils.print_pretty_json(time_coosys)
+```
+
+#### Output 
+```json
+{
+  "@ID": "TimeFrame_BARYCENTER",
+  "@dmtype": "coords:TimeFrame",
+  "coords:TimeFrame.refPosition": {
+    "@dmtype": "coords:StdRefLocation",
+    "coords:StdRefLocation.position": {
+      "@dmtype": "ivoa:string",
+      "@value": "BARYCENTER"
+    }
+  },
+  "coords:TimeFrame.timescale": {
+    "@dmtype": "ivoa:string",
+    "@value": "TCB"
+  }
+}
+```
+
+Getting the Astropy counterpart of that coordinate system
+
+The time frame being not an Astropy object, it is returned as (scale, location, format) tuple.
+
+```python
+print(mango_browser.get_astropy_time_frame("#12 time;obs.start"))
+('tcb', None, 'mjd')
+```

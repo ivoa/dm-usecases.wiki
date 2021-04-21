@@ -95,20 +95,23 @@ http://viz-beta.u-strasbg.fr/viz-bin/Mango?-out.max=10&-source=I/322A/out&-out.a
 
 
 ## LM: Mango parser
-This section shows the API prototype for the MANGO parser.
+
+This section demonstrates the API prototype for the MANGO parser.
 
 Annotated data sample can be found in `dm-usecases/*/mango_based_proposal`
 
 - Prerequisites
-  - VOTable are annotated with [MANGO](https://github.com/ivoa-std/MAGO) using the[ModelInstanceInVot](https://github.com/ivoa-std/ModelInstanceInVot)
-  - These 2 standards are applied as they was at workshop time. Requested enhancements are not taken into account 
+  - VOTable are annotated with [MANGO](https://github.com/ivoa-std/MANGO) using the [ModelInstanceInVot](https://github.com/ivoa-std/ModelInstanceInVot) syntax.
+  - These 2 standards are applied as they was at workshop time. Requested enhancements are not taken into account. 
   - The code presented here is a work in progress. It could be made more robust once all components will be more stable (syntax, models)
   - `semantic` fields are not properly set so far.
 
 ### Python API.
 
-Parsing output is always returned as Python dictionaries where model objects are referenced by their roles (key=role, value = object)
-In some case, human readable keys are generated either to improve the readability or to avoid key duplication.
+API function always returned  Python dictionaries where model objects are referenced by their roles (key=role, value = object)
+In some cases, human readable keys are generated either to improve the readability or to avoid key duplication.
+
+This way to proceed makes very easy the connection with any package(partially demonstrated with Astropy)
 
 #### Reading the MANGO annotation block
 ```python
@@ -116,7 +119,7 @@ from client.parser.mango_browser import MangoBrowser
 mango_browser = MangoBrowser(votable_path) 
 ```
 - This action has no output. 
-- It builds an internal representation of the bridge bind the model with the data.
+- It builds an internal representation of the datato-model binding.
 
 ### Getting the list of the mapped parameters
 
@@ -128,7 +131,8 @@ mango_parameters = mango_browser.get_parameters()
 DictUtils.print_pretty_json(mango_parameters)
 ```
 
-Return a dictionary of all parameters identified  with a key made of the parameter rank + the parameter UCD
+- Returns the dictionary of all parameters. 
+- Parameters are identified with a key made of the parameter rank + the parameter UCD (e.g. "#0 meta.id;meta.main")
 
 #### Output
 ```json
@@ -190,11 +194,12 @@ Return a dictionary of all parameters identified  with a key made of the paramet
 ```
 (truncated output)
 
-### Getting the space coordinate system of a specific mapped parameters
+### Getting the space coordinate system of a specific mapped parameter
 
-The searched parameter is identified by its parameter list key. This identifier can be used for different purpose
-- retrieving the complete description of the parameter
-- retrieving the parameter associated with a particular data cell
+- The searched parameter is identified by its key in parameter list. 
+- This identifier can be used for different purpose
+  - retrieving the complete description of the parameter
+  - retrieving the parameter associated with a particular data cell
 
 #### Python
 ```python
@@ -225,13 +230,14 @@ DictUtils.print_pretty_json(space_coosys)
 }
 ```
 
-Getting the Astropy counterpart of that coordinate system
+#### Getting the Astropy counterpart of that coordinate system
+
 ```python
 print(mango_browser.get_astropy_space_frame("#1 pos"))
 <ICRS Frame>
 ```
 
-### Getting the taime coordinate system of a specific mapped parameters
+### Getting the time coordinate system of a specific mapped parameters
 
 #### Python 
 ```python
@@ -258,9 +264,9 @@ DictUtils.print_pretty_json(time_coosys)
 }
 ```
 
-Getting the Astropy counterpart of that coordinate system
+#### Getting the Astropy counterpart of that coordinate system
 
-The time frame being not an Astropy object, it is returned as (scale, location, format) tuple.
+The time frame being not an Astropy object, it is returned as a tuple (scale, location, format).
 
 ```python
 print(mango_browser.get_astropy_time_frame("#12 time;obs.start"))
@@ -271,7 +277,7 @@ print(mango_browser.get_astropy_time_frame("#12 time;obs.start"))
 ### Getting the position data
 
 The parameters to be fetched are selected by either _measure_type_ (model class name) or by _ucd_.
-If no selector is set, all mapped data are returned.
+- If no selector is set, all mapped data are returned.
 
 #### Python
 ```python
@@ -282,11 +288,15 @@ DictUtils.print_pretty_json(mango_data)
 #### Output
 
 Returns an object containing all requested data with their model references.
+
 This method can be used to read all data in once or to store in a easy way the column-to-model binding for further uses (e.g. streaming readout)
-Only the first row is read in order limit the output size.
+
+Only the first row is currently read in order limit the output size.
+
 - _data_: one array per row. The value order matches the model mapping not the column number
 - _head_: Reference to the model element matching the corresponding columns. This field contains the parameter key in [] in order to easily retrieve the complete description
 - _selected_index_: Gives the actual column number of each listed quantity. 
+
 ```json
 {
   "data": [
@@ -315,9 +325,9 @@ Mango objects are made with 2 data docks:
 - one for the parameters (see above)
 - one for associated data (detections, spectra, ....)
 
-#### Python
-
 In this [example](http://viz-beta.u-strasbg.fr/viz-bin/Mango?-source=IX/45/csc11&-out.max=10), Mango objects (table rows) are associated with the Provenance of the catalog they belong to. 
+
+#### Python
 
 ```python
 associated_data = mango_browser.get_associated_data()
@@ -349,13 +359,11 @@ DictUtils.print_pretty_json(associated_data)
 
 ### Reading Associated Parameter
 
-Mango allows to put together parameter that are related each to others:
+Mango allows to put together parameters that are related each to others:
 
 #### Python
 
-In this [example](http://viz-beta.u-strasbg.fr/viz-bin/Mango?-source=IX/45/csc11&-out.max=10), Mango objects (table rows) are associated with the Provenance of the catalog they belong to. 
-
-In the case below, X-ray flux is associated with 2 bounds.
+In this [example](http://viz-beta.u-strasbg.fr/viz-bin/Mango?-source=IX/45/csc11&-out.max=10), X-ray fluxes are associated with their bounds.
 
 ```python
 mango_parameters = mango_browser.get_parameters()
@@ -412,7 +420,7 @@ DictUtils.print_pretty_json(mango_data)
 ...
 ```
 
-Associated data are tagged as relating the main parameter (e.g. (phot.flux;em.X-ray native main column)->field:value [#2 phot.flux;em.X-ray])
+Associated data are tagged as relating to their host parameter (e.g. `(phot.flux;em.X-ray native main column)->field:value [#2 phot.flux;em.X-ray]`)
 
 ```json
  ...

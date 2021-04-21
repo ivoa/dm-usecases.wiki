@@ -92,3 +92,25 @@ http://viz-beta.u-strasbg.fr/viz-bin/Mango?-out.max=10&-source=VII/258/vv10&-out
 
 - flags on magnitudes in UCAC4:
 http://viz-beta.u-strasbg.fr/viz-bin/Mango?-out.max=10&-source=I/322A/out&-out.all=1
+
+
+## LM: Mango parser
+This section shows the API prototype for the MANGO parser.
+
+Annotated data sample can be found in `dm-usecases/*/mango_based_proposal`
+
+- Prerequisites
+  - VOTable are annotated with [MANGO](https://github.com/ivoa-std/MAGO) using the[ModelInstanceInVot](https://github.com/ivoa-std/ModelInstanceInVot)
+  - These 2 standards are applied as they was at workshop time. Requested enhancements are not taken into account 
+  - The code presented here is a work in progress. It could be made more robust once all components will be more stable (syntax, models)
+
+### Python API.
+
+#### Reading the MANGO annotation block
+```python
+from client.parser.mango_browser import MangoBrowser
+mango_browser = MangoBrowser(votable_path) 
+```
+- This action has no output. 
+- It builds an internal representation of the bridge bind the model with the data.
+

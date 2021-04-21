@@ -266,3 +266,42 @@ The time frame being not an Astropy object, it is returned as (scale, location, 
 print(mango_browser.get_astropy_time_frame("#12 time;obs.start"))
 ('tcb', None, 'mjd')
 ```
+
+
+### Getting the position data
+
+The parameters to be fetched are selected by either _measure_type_ (model class name) or by _ucd_.
+If no selector is set, all mapped data are returned.
+
+#### Python
+```python
+mango_data = mango_browser.get_data(measure_type="mango:stcextend.LonLatSkyPosition")
+DictUtils.print_pretty_json(mango_data)
+```
+
+#### Output
+
+Only the first row is read in order limit the output size.
+- _data_: one array per row. The value order matches the model mapping not the column number
+- _head_: Reference to the model element matching the corresponding columns. This field contains the parameter key in [] in order to easily retrieve the complete description
+```json
+{
+  "data": [
+    [
+      340.91055060369,
+      -17.071667101891,
+      1.50765
+    ]
+  ],
+  "head": [
+    "field:longitude [#1 pos]",
+    "field:latitude [#1 pos]",
+    "error: field:meas:Symmetrical.radius [#1 pos]"
+  ],
+  "selected_index": [
+    0,
+    1,
+    2
+  ]
+}
+```

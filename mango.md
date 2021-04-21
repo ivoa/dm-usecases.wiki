@@ -308,3 +308,41 @@ Only the first row is read in order limit the output size.
   ]
 }
 ```
+
+### Reading Associated Data
+
+Mango objects are made with 2 data docks:
+- one for the parameters (see above)
+- one for associated data (detections, spectra, ....)
+
+#### Python
+
+In this [example](http://viz-beta.u-strasbg.fr/viz-bin/Mango?-source=IX/45/csc11&-out.max=10), Mango objects (table rows) are associated with the Provenance of the catalog they belong to. 
+
+```python
+associated_data = mango_browser.get_associated_data()
+DictUtils.print_pretty_json(associated_data)
+```
+
+#### Output
+```json
+{
+  "#1 mango:WebEndpoint": {
+    "data_type": "mango:WebEndpoint",
+    "description": "Complete VizieR catalogue Provenance",
+    "mango:WebEndpoint": {
+      "ContentType": "text/xml",
+      "url": "https://cdsarc.unistra.fr/viz-bin/provenance?cat=IX/45&filter=true"
+    },
+    "semantic": "computed"
+  },
+  "#2 mango:WebEndpoint": {
+    "data_type": "mango:WebEndpoint",
+    "description": "Complete VizieR catalogue Provenance",
+    "mango:WebEndpoint": {
+      "ContentType": "image/png",
+      "url": "https://cdsarc.unistra.fr/viz-bin/provenance?cat=IX/45&filter=true&out=prov:png"
+    },
+    "semantic": "computed"
+  }
+```

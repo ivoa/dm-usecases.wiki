@@ -108,10 +108,11 @@ Annotated data sample can be found in `dm-usecases/*/mango_based_proposal`
 
 ### Python API.
 
-API function always returned  Python dictionaries where model objects are referenced by their roles (key=role, value = object)
-In some cases, human readable keys are generated either to improve the readability or to avoid key duplication.
+- API function always returned Python dictionaries where model objects are referenced by their roles (key=role, value = object)
+- In some cases, human readable keys are generated either to improve the readability or to avoid key duplication.
+- The code snippets below show Python dictionaries as pretty printed JSON. This is just a convenient way to show up the API outputs
 
-This way to proceed makes very easy the connection with any package(partially demonstrated with Astropy)
+Using an API based on dictionaries using model elements as key makes very easy the connection with other packages (partially demonstrated with Astropy)
 
 #### Reading the MANGO annotation block
 ```python

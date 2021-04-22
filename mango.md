@@ -457,7 +457,9 @@ Associated data are tagged as relating to their host parameter (e.g. `(phot.flux
 
 ### Architecture Notes
 
-The MANGO parser is 2 layers library:
+The MANGO parser is a 2 layers library:
 1. **The mapping processor**: Model agnostic layer translating the mapping bloc into an internal representation and connecting it with the VOTable API. The mapping processor API is rather developer oriented.
 2. **MANGO parser**: See above
+
+**TODO** : This code makes intensive use of string constants for either mapping or model elements. These strings, duplicated everywhere in the code so far, must be grouped in a single dictionary.
 

@@ -116,7 +116,7 @@ Annotated data sample can be found in `dm-usecases/*/mango_based_proposal`
   - Using the mapping just to know which model(s) has been mapped
   - Taking the meta-data from the model and reading the data in a conventional way
   - Processing the whole VOTable through the mapping layer
-- Using an API based on dictionaries using model elements as key makes very easy the connection with other packages (partially demonstrated with Astropy)
+- An API based on dictionaries using model elements as keys makes very easy the connection with other packages (partially demonstrated with Astropy)
 
 #### Reading the MANGO annotation block
 ```python

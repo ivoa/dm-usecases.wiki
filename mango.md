@@ -111,8 +111,12 @@ Annotated data sample can be found in `dm-usecases/*/mango_based_proposal`
 - API function always returned Python dictionaries where model objects are referenced by their roles (key=role, value = object)
 - In some cases, human readable keys are generated either to improve the readability or to avoid key duplication.
 - The code snippets below show Python dictionaries as pretty printed JSON. This is just a convenient way to show up the API outputs
-
-Using an API based on dictionaries using model elements as key makes very easy the connection with other packages (partially demonstrated with Astropy)
+- The API exposes the binding between model elements and columns (referenced by either ID or rank in the field list). So that clients are free to set the cursor position between using the mapping and using the native data as stated in the use-case section of [ModelInstanceInVot](https://github.com/ivoa-std/ModelInstanceInVot).
+  - Ignoring the mapping
+  - Using the mapping just to know which model(s) has been mapped
+  - Taking the meta-data from the model and reading the data in a conventional way
+  - Processing the whole VOTable through the mapping layer
+- Using an API based on dictionaries using model elements as key makes very easy the connection with other packages (partially demonstrated with Astropy)
 
 #### Reading the MANGO annotation block
 ```python

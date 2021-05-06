@@ -445,8 +445,8 @@ Associated data are tagged as relating to their host parameter (e.g. `(phot.flux
     "field:longitude [#1 pos]",
     "field:latitude [#1 pos]",
     "field:value [#2 phot.flux;em.X-ray]",
-    "(phot.flux;em.X-ray native main column)->field:value [#2 phot.flux;em.X-ray]",
-    "(phot.flux;em.X-ray native main column)->field:value [#2 phot.flux;em.X-ray]"
+    "(stat.fit.param native lower bound (minimal value))->field:value [#2 phot.flux;em.X-ray]",
+    "(stat.fit.param native upper bound (maximal value))->field:value [#2 phot.flux;em.X-ray]"
   ],
   "selected_index": [
     5,
